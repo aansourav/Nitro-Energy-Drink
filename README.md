@@ -4,6 +4,8 @@ Three full-screen scenes for a fictional energy drink, taken from the [3d Animat
 
 Next.js 16, React 19, TypeScript, GSAP, Tailwind 4.
 
+## Live: [3d-energy-drink.vercel.app](https://3d-energy-drink.vercel.app/)
+
 ## Run
 
 ```bash
