@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ARTBOARDS, MOBILE_MAX_ASPECT, type Variant } from "../config/stage";
 
 export type Stage = {
@@ -99,6 +99,68 @@ export function useStage(): Stage {
   }, []);
 
   return stage;
+}
+
+const serverStage: Stage = {
+  variant: "desktop",
+  w: ARTBOARDS.desktop.w,
+  h: ARTBOARDS.desktop.h,
+  scale: 1,
+  x: 0,
+  y: 0,
+  dpr: 1,
+};
+
+let stageSnapshot = serverStage;
+
+function getStageSnapshot(): Stage {
+  const next = measure();
+  if (!next || !stageChanged(stageSnapshot, next)) return stageSnapshot;
+  stageSnapshot = next;
+  return stageSnapshot;
+}
+
+function subscribeStage(onChange: () => void) {
+  let frame = 0;
+  let unwatchResolution = () => {};
+
+  const apply = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(onChange);
+  };
+
+  const bindResolution = () => {
+    unwatchResolution();
+    const media = window.matchMedia(
+      `(resolution: ${window.devicePixelRatio}dppx)`,
+    );
+    const onResolution = () => {
+      bindResolution();
+      apply();
+    };
+    media.addEventListener("change", onResolution);
+    unwatchResolution = () => media.removeEventListener("change", onResolution);
+  };
+
+  bindResolution();
+  window.addEventListener("resize", apply);
+  const viewport = window.visualViewport;
+  viewport?.addEventListener("resize", apply);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("resize", apply);
+    viewport?.removeEventListener("resize", apply);
+    unwatchResolution();
+  };
+}
+
+function getServerStage(): Stage {
+  return serverStage;
+}
+
+export function useStageSnapshot(): Stage {
+  return useSyncExternalStore(subscribeStage, getStageSnapshot, getServerStage);
 }
 
 const PIXEL_RATIO_SETTLE_MS = 160;

@@ -1,48 +1,43 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { NAV_LINKS } from "../../config/nav";
-import { cn } from "../../lib/cn";
-import { Button } from "../Button/Button";
+import type { Variant } from "../../config/stage";
+import { useStageSnapshot } from "../../hooks/useStage";
+import { Navbar } from "../Navbar/Navbar";
 
 type SiteFrameProps = {
   children: ReactNode;
 };
 
-const isCurrent = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" : pathname === href;
+const HEADER_ARTBOARD_HEIGHT: Record<Variant, number> = {
+  desktop: 104,
+  mobile: 128,
+};
 
 export function SiteFrame({ children }: SiteFrameProps) {
-  const pathname = usePathname();
+  const stage = useStageSnapshot();
+  const height = Math.round(
+    HEADER_ARTBOARD_HEIGHT[stage.variant] * stage.scale,
+  );
 
   return (
     <div className="fixed inset-0 overflow-y-auto bg-black text-white">
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 bg-black px-5 py-5 md:px-12">
-        <Link
-          href="/"
-          className="font-display text-4xl leading-none tracking-[-0.03em] text-nitro"
+      <div
+        className="sticky top-0 z-10 overflow-hidden bg-black"
+        style={{ height }}
+      >
+        <div
+          className="group absolute top-0 left-0 origin-top-left"
+          data-variant={stage.variant}
+          style={{
+            width: stage.w,
+            height: stage.h,
+            transform: `translate(${stage.x}px, 0px) scale(${stage.scale})`,
+          }}
         >
-          Nitro
-        </Link>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Main">
-          {NAV_LINKS.map(({ label, href }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isCurrent(pathname, href) ? "page" : undefined}
-              className={cn(
-                "font-outfit text-base",
-                isCurrent(pathname, href) ? "text-nitro" : "text-white",
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <Button variant="lime" label="Buy Now" href="/shop" />
-      </header>
+          <Navbar />
+        </div>
+      </div>
       <main className="px-5 pt-10 pb-24 md:px-12">{children}</main>
     </div>
   );
