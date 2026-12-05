@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <article className="mx-auto max-w-md text-center">
-      <h1 className="font-display text-7xl leading-none tracking-[-0.03em] text-nitro md:text-8xl">
+      <h1 className="font-display text-6xl leading-none tracking-[-0.03em] text-nitro min-[420px]:text-7xl md:text-8xl">
         Contact
       </h1>
       <p className="mt-6 font-outfit text-base leading-normal">
