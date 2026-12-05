@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRef, type MouseEvent } from "react";
 import { Background } from "./components/Background/Background";
 import { Navbar } from "./components/Navbar/Navbar";
@@ -19,7 +20,7 @@ import {
   LineupProducts,
 } from "./sections/LineupSection/LineupSection";
 
-export default function App() {
+function Experience() {
   const stage = useStage();
   const pixelRatio = useSettledPixelRatio(
     stage.scale * stage.dpr,
@@ -30,7 +31,8 @@ export default function App() {
   const { screen, advance } = useScreenTransitions(stage.variant, root, can);
 
   const handleClick = (event: MouseEvent) => {
-    event.preventDefault();
+    const target = event.target;
+    if (target instanceof Element && target.closest("a")) return;
     advance();
   };
 
@@ -70,4 +72,10 @@ export default function App() {
       </div>
     </main>
   );
+}
+
+export default function App() {
+  const pathname = usePathname();
+  if (pathname !== "/") return null;
+  return <Experience />;
 }

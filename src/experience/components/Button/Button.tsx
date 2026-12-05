@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "../../lib/cn";
 
 const VARIANTS = {
@@ -12,18 +13,26 @@ type ButtonProps = {
   variant: ButtonVariant;
   label: string;
   className?: string;
+  href?: string;
 };
 
-export function Button({ variant, label, className }: ButtonProps) {
+export function Button({ variant, label, className, href }: ButtonProps) {
+  const classes = cn(
+    "flex h-11 cursor-pointer items-center justify-center font-outfit text-base leading-normal font-medium whitespace-nowrap",
+    VARIANTS[variant],
+    className,
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className={classes}>
+        {label}
+      </Link>
+    );
+  }
+
   return (
-    <button
-      type="button"
-      className={cn(
-        "flex h-11 cursor-pointer items-center justify-center font-outfit text-base leading-normal font-medium whitespace-nowrap",
-        VARIANTS[variant],
-        className,
-      )}
-    >
+    <button type="button" className={classes}>
       {label}
     </button>
   );
