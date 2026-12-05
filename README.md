@@ -2,7 +2,7 @@
 
 Three full-screen scenes for a fictional energy drink, taken from the [3d Animation Energy Drink Website](https://www.figma.com/design/cD0AuCsGC0zrupvtxeeUzI/3d-Animation-Energy-Drink-Website-%E2%9A%A1--Community-) Figma file. They share one artboard. A single can is drawn on a canvas, and GSAP moves that canvas from scene to scene with the rest of the layout.
 
-Live at [3d-energy-drink.vercel.app](https://3d-energy-drink.vercel.app/).
+## Live at [nitro-energy-drink-psi.vercel.app](https://nitro-energy-drink-psi.vercel.app/).
 
 Next.js 16.5, React 19.3, TypeScript 5, GSAP 3.15, Tailwind 4.3.
 
@@ -24,7 +24,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Play
 
-Click the stage. Enter, Space, and Right Arrow do the same thing. The order is hero, heritage, line-up, then back to the hero.
+Click or Scroll the stage. Enter, Space, and Right Arrow do the same thing. The order is hero, heritage, line-up, then back to the hero.
 
 Down Arrow moves forward and stops on the line-up. Up Arrow and Left Arrow move back and stop on the hero. One wheel flick, or a vertical swipe, moves a single screen. Further input waits until the transition is over.
 
