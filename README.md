@@ -1,4 +1,4 @@
-# Nitro
+# Nitro Energy Drink
 
 Three full-screen scenes for a fictional energy drink, taken from the [3d Animation Energy Drink Website](https://www.figma.com/design/cD0AuCsGC0zrupvtxeeUzI/3d-Animation-Energy-Drink-Website-%E2%9A%A1--Community-) Figma file. They share one artboard. A single can is drawn on a canvas, and GSAP moves that canvas from scene to scene with the rest of the layout.
 
